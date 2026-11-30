@@ -1,5 +1,7 @@
 ---
 last_reviewed: 2026-11-08
+template: code
+summary: Fork of the Clicky macOS app (Swift, Xcode)
 ---
 
 # Clicky Fork: goal
