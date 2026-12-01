@@ -11,7 +11,7 @@ The build is not yours. You are handed the path of the built app. It comes from 
 ## 2. Start
 
 - Start a fresh test Mac: `testenv up clicky-fork --app "<app path>" --recipe <repo>/testenv`. It prints the test Mac's id. Write that id down and type it literally in place of `<id>` in every later command, because shell variables do not carry over between your Bash calls.
-- Give the `testenv up` Bash call a 900000 ms timeout. It can wait up to ten minutes for a free slot and two more for the test Mac to start. Exit code 2 from any testenv command is the test Mac failing, not the app.
+- Run the `testenv up` Bash call with `run_in_background`, then read its output when it finishes. It waits with no time limit for a free slot and for free memory and CPU, so a timeout would cut it off and look like a failure. Exit code 2 from any testenv command is the test Mac failing, not the app.
 - Open the app in it: `testenv exec <id> -- bash /Users/admin/launch-app.sh`
 - Commands run inside the test Mac use absolute paths under `/Users/admin/`, never `~`, because your own shell expands `~` to the wrong home.
 - The app takes a moment to start. Poll `testenv exec <id> -- /Users/admin/testenv-driver/clicky-driver menu-bar-click` until it exits 0 (up to a minute). Exit 3 means the app is not running yet.
