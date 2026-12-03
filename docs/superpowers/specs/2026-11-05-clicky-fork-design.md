@@ -85,7 +85,7 @@ Runs on the Mac, no AI. Keep: every screenshot tied to a question, the first scr
 
 ## Saving to the vault
 
-- Copy meetily-fork's flow (`docs/GOAL.md` there, "Saving the note files it in the vault under a project Joseph confirms"; code `assistant_list_vault_projects` in `frontend/src-tauri/src/assistant/commands.rs`): the session is saved in the app automatically; Save suggests a vault project from the `~/brain/wiki/Wiki/Projects` pages and offers every project plus No project.
+- Copy meetily-fork's flow (`docs/GOAL.md` there, "Saving the note files it in the vault under a project Joseph confirms"; code `assistant_list_vault_projects` in `frontend/src-tauri/src/assistant/commands.rs`): the session is saved in the app automatically; Save suggests a vault project from the `~/brain/vault/wiki/Projects` pages and offers every project plus No project.
 - What Save writes (Joseph's call, 2026-11-05): the markdown log plus only the screenshots tied to his questions, about 1 MB per session, into a new `_sources/sessions/` folder in the vault; a link under a `## Sessions` heading on the chosen project page; then a git commit, as meetily's save does (`note.rs`). The other screenshots stay in the app, and the vault copy of the log links to them while they exist.
 - The only vault write is behind the Save button. A vault-root override and a dry-run switch exist for tests, as in meetily-fork.
 
