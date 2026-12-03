@@ -6,7 +6,7 @@ Joseph wants Clicky to be able to use anything in his second brain (`~/brain`) w
 
 He is balancing response time against accuracy. He wants a first answer in a couple of seconds, and when the AI needs to dig, it keeps going and shows what it finds as it finds it.
 
-Research behind the choices: `~/brain/wiki/_sources/research/2026-11-06-clicky-on-demand-brain-context.md` (benches on his real vault and on the CLIs, 2026-11-06). Read it before planning.
+Research behind the choices: `~/brain/vault/_sources/research/2026-11-06-clicky-on-demand-brain-context.md` (benches on his real vault and on the CLIs, 2026-11-06). Read it before planning.
 
 ## Goals
 
