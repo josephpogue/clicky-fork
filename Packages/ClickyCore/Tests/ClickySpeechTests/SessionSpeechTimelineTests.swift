@@ -111,16 +111,26 @@ import Testing
     }
 
     private func threePhraseAudio() throws -> ThreePhraseAudio {
-        let settingsClip = try SpeechTestSupport.spokenSamples(Self.settingsPhrase)
-        let saveClip = try SpeechTestSupport.spokenSamples(Self.savePhrase)
-        let buttonClip = try SpeechTestSupport.spokenSamples(Self.buttonPhrase)
-        let pause = SpeechTestSupport.silence(seconds: 0.5)
+        // Each `say` clip ends with about 0.2 s of its own low-level quiet (every sample at or below
+        // 0.001), which would stretch the 0.5 s pause past the segmenter's 0.6 s hangover. Trim it so the
+        // real gap between phrases is exactly the pause, and the question padding (0.5 s after) ends
+        // at the next phrase start.
+        func trimmingTrailingQuiet(_ clip: [Float]) -> [Float] {
+            var keptCount = clip.count
+            while keptCount > 0 && abs(clip[keptCount - 1]) <= 0.001 { keptCount -= 1 }
+            return Array(clip[0..<keptCount])
+        }
+        let settingsClip = trimmingTrailingQuiet(try SpeechTestSupport.spokenSamples(Self.settingsPhrase))
+        let saveClip = trimmingTrailingQuiet(try SpeechTestSupport.spokenSamples(Self.savePhrase))
+        let buttonClip = trimmingTrailingQuiet(try SpeechTestSupport.spokenSamples(Self.buttonPhrase))
+        let pauseBetweenPhrasesSeconds = 0.5
+        let pause = SpeechTestSupport.silence(seconds: pauseBetweenPhrasesSeconds)
         let lead = SpeechTestSupport.silence(seconds: 1.0)
         let samples = lead + settingsClip + pause + saveClip + pause + buttonClip + SpeechTestSupport.silence(seconds: 1.5)
         func length(_ clip: [Float]) -> Double { Double(clip.count) / 16_000 }
         let settingsStart = 1.0
-        let saveStart = settingsStart + length(settingsClip) + 0.5
-        let buttonStart = saveStart + length(saveClip) + 0.5
+        let saveStart = settingsStart + length(settingsClip) + pauseBetweenPhrasesSeconds
+        let buttonStart = saveStart + length(saveClip) + pauseBetweenPhrasesSeconds
         return ThreePhraseAudio(
             samples: samples,
             settingsStart: settingsStart, saveStart: saveStart, buttonStart: buttonStart,
