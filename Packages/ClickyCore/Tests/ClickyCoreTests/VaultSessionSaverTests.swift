@@ -47,7 +47,7 @@ struct VaultSessionSaverTests {
         #expect(FileManager.default.fileExists(atPath: shotsFolder.appendingPathComponent("0005-screen2.jpg").path))
         #expect(result.shotsFolder.standardizedFileURL == shotsFolder.standardizedFileURL)
 
-        let page = try String(contentsOf: vault.appendingPathComponent("Wiki/Projects/homelab.md"), encoding: .utf8)
+        let page = try String(contentsOf: vault.appendingPathComponent("wiki/Projects/homelab.md"), encoding: .utf8)
         #expect(page == "# Homelab\n\nThe lab.\n\n## Sessions\n\n- [[\(stem)|2026-11-05 Fix Xcode signing]]\n")
         #expect(result.projectPage != nil)
 
@@ -64,7 +64,7 @@ struct VaultSessionSaverTests {
         let second = try VaultSessionSaver.save(input(vault: vault, project: "homelab", shots: []), renderLog: { _ in "b" }).get()
         #expect(first.notePath.lastPathComponent == "2026-11-05-fix-xcode-signing.md")
         #expect(second.notePath.lastPathComponent == "2026-11-05-fix-xcode-signing-2.md")
-        let page = try String(contentsOf: vault.appendingPathComponent("Wiki/Projects/homelab.md"), encoding: .utf8)
+        let page = try String(contentsOf: vault.appendingPathComponent("wiki/Projects/homelab.md"), encoding: .utf8)
         #expect(page.components(separatedBy: "## Sessions").count == 2)
         #expect(page.components(separatedBy: "- [[").count == 3)
         #expect(page.contains("[[2026-11-05-fix-xcode-signing-2|2026-11-05 Fix Xcode signing]]"))
@@ -72,7 +72,7 @@ struct VaultSessionSaverTests {
 
     @Test func linkGoesUnderExistingSessionsHeadingBeforeNextHeading() throws {
         let vault = try VaultTestSupport.makeVault(withGit: true)
-        let page = vault.appendingPathComponent("Wiki/Projects/homelab.md")
+        let page = vault.appendingPathComponent("wiki/Projects/homelab.md")
         try VaultTestSupport.write("# Homelab\n\n## Sessions\n\n- [[old|2026-01-01 Old]]\n\n## Notes\n\nText\n", to: page)
         _ = try VaultSessionSaver.save(input(vault: vault, project: "homelab", shots: []), renderLog: { _ in "a" }).get()
         let text = try String(contentsOf: page, encoding: .utf8)
@@ -95,7 +95,7 @@ struct VaultSessionSaverTests {
         let text = try String(contentsOf: result.notePath, encoding: .utf8)
         #expect(!text.contains("project:"))
         #expect(try relativeStatus(vault) == "")
-        let page = try String(contentsOf: vault.appendingPathComponent("Wiki/Projects/homelab.md"), encoding: .utf8)
+        let page = try String(contentsOf: vault.appendingPathComponent("wiki/Projects/homelab.md"), encoding: .utf8)
         #expect(page == "# Homelab\n\nThe lab.\n")
     }
 

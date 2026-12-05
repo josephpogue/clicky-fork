@@ -256,11 +256,11 @@ struct BrainIndexScoreFloorTests {
 
     /// The test Mac's fixture brain (`testenv/fixture-brain/seed.sh`), as strings.
     private func writeTestMacFixtureBrain(into tree: BrainTempTree) throws {
-        try tree.write("Wiki/Projects/demo-server.md", "# Demo server\n\n## Ports\nThe demo server listens on port 4417 behind the lab proxy.\n")
+        try tree.write("wiki/Projects/demo-server.md", "# Demo server\n\n## Ports\nThe demo server listens on port 4417 behind the lab proxy.\n")
         try tree.write(
-            "Wiki/Projects/release.md",
+            "wiki/Projects/release.md",
             "# Release\n\n## Deploys\nDeploys go through the release script, run from the top of the repo.\n\n## Builds\nTest builds use Release, never Debug.\n")
-        try tree.write("Wiki/index.md", "# Index\n\nA map of the notes.\n\n- [Demo server](Projects/demo-server.md)\n- [Release](Projects/release.md)\n")
+        try tree.write("wiki/index.md", "# Index\n\nA map of the notes.\n\n- [Demo server](Projects/demo-server.md)\n- [Release](Projects/release.md)\n")
         try tree.write("projects/demo-app/README.md", "# Demo app\n\nA tiny app used only by the test fixture.\n")
     }
 
@@ -290,7 +290,7 @@ struct BrainIndexScoreFloorTests {
         let url = databaseURL()
         defer { tree.cleanUp(); removeDatabase(url) }
         try writeTestMacFixtureBrain(into: tree)
-        try tree.write("Wiki/okapi.md", "# Okapi census\n\n## Okapi counts\n\nThe okapi census is counted every Tuesday.\n")
+        try tree.write("wiki/okapi.md", "# Okapi census\n\n## Okapi counts\n\nThe okapi census is counted every Tuesday.\n")
         let index = try BrainIndex(databaseURL: url)
         // The 1,500 files and their build run on their own thread, off the cooperative pool.
         let summary = try await DedicatedThreadJob<BrainIndexUpdateSummary> {

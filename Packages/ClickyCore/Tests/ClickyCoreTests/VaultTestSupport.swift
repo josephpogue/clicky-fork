@@ -33,7 +33,7 @@ enum VaultTestSupport {
     /// A vault with three project pages and a README, optionally a git repo with one commit.
     static func makeVault(withGit: Bool) throws -> URL {
         let root = try makeTempFolder()
-        let projects = root.appendingPathComponent("Wiki/Projects", isDirectory: true)
+        let projects = root.appendingPathComponent("wiki/Projects", isDirectory: true)
         try write("# Clicky Fork\n\nA menu-bar helper.\n", to: projects.appendingPathComponent("clicky-fork.md"))
         try write("# Meetily Fork\n\nMeetings.\n", to: projects.appendingPathComponent("meetily-fork.md"))
         try write("# Homelab\n\nThe lab.\n", to: projects.appendingPathComponent("homelab.md"))

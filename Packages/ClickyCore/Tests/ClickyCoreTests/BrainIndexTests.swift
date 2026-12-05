@@ -34,10 +34,10 @@ private struct BrainFixture {
     static func standard() throws -> BrainFixture {
         let fixture = try BrainFixture()
         try fixture.write(
-            "Wiki/Projects/demo-server.md",
+            "wiki/Projects/demo-server.md",
             "# Demo server\n\n## Ports\n\nThe demo server listens on port 4417 behind the lab proxy.\n")
         try fixture.write(
-            "Wiki/Projects/clicky-fork.md",
+            "wiki/Projects/clicky-fork.md",
             "# Clicky Fork\n\n## Build\n\nRelease builds go through scripts/build-app.sh.\n")
         try fixture.makeFolder("projects/clicky-fork/.git")
         try fixture.write("projects/clicky-fork/docs/notes.md", "## Build\n\nRun make test before a PR.\n")
@@ -118,7 +118,7 @@ struct BrainIndexUpdateTests {
         defer { fixture.cleanUp() }
         let index = try BrainIndex(databaseURL: fixture.databaseURL)
         try index.update(searchFolders: [fixture.root])
-        try fixture.write("Wiki/Projects/demo-server.md", "# Demo server\n\n## Ports\n\nNow it listens on port 9001 only.\n")
+        try fixture.write("wiki/Projects/demo-server.md", "# Demo server\n\n## Ports\n\nNow it listens on port 9001 only.\n")
         let summary = try index.update(searchFolders: [fixture.root])
         #expect(summary.filesIndexed == 1)
         #expect(try index.search(query: "4417", limit: 5).isEmpty)
@@ -130,13 +130,13 @@ struct BrainIndexUpdateTests {
         defer { fixture.cleanUp() }
         let index = try BrainIndex(databaseURL: fixture.databaseURL)
         try index.update(searchFolders: [fixture.root])
-        try FileManager.default.removeItem(at: fixture.root.appendingPathComponent("Wiki/Projects/demo-server.md"))
+        try FileManager.default.removeItem(at: fixture.root.appendingPathComponent("wiki/Projects/demo-server.md"))
         let afterDelete = try index.update(searchFolders: [fixture.root])
         #expect(afterDelete.filesRemoved == 1)
         #expect(try index.search(query: "4417", limit: 5).isEmpty)
 
         // A folder dropped from the search list takes its files with it.
-        let afterDrop = try index.update(searchFolders: [fixture.root.appendingPathComponent("Wiki")])
+        let afterDrop = try index.update(searchFolders: [fixture.root.appendingPathComponent("wiki")])
         #expect(afterDrop.filesRemoved == 2)
         #expect(try index.search(query: "league", limit: 5).isEmpty)
         #expect(try index.search(query: "release", limit: 5).count == 1)

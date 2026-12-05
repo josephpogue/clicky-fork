@@ -27,10 +27,10 @@ struct BrainServiceMapPathsTests {
         let root = try makeRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let notes = root.appendingPathComponent("notes")
-        try write(notes.appendingPathComponent("Wiki/index.md"))
+        try write(notes.appendingPathComponent("wiki/index.md"))
         let registry = resolved(notes) + "/routing/registry.md"
         let paths = BrainServiceMapPaths.make(notesFolder: notes, searchFolders: [notes], registryPaths: [registry])
-        #expect(paths == [resolved(notes) + "/Wiki/index.md", registry])
+        #expect(paths == [resolved(notes) + "/wiki/index.md", registry])
     }
 
     @Test("an index outside every search folder is left out")
@@ -39,7 +39,7 @@ struct BrainServiceMapPathsTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let notes = root.appendingPathComponent("notes")
         let other = root.appendingPathComponent("other")
-        try write(notes.appendingPathComponent("Wiki/index.md"))
+        try write(notes.appendingPathComponent("wiki/index.md"))
         try FileManager.default.createDirectory(at: other, withIntermediateDirectories: true)
         #expect(BrainServiceMapPaths.make(notesFolder: notes, searchFolders: [other], registryPaths: []).isEmpty)
     }
@@ -50,7 +50,7 @@ struct BrainServiceMapPathsTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let notes = root.appendingPathComponent("notes")
         let lookalike = root.appendingPathComponent("notes-old")
-        try write(notes.appendingPathComponent("Wiki/index.md"))
+        try write(notes.appendingPathComponent("wiki/index.md"))
         try FileManager.default.createDirectory(at: lookalike, withIntermediateDirectories: true)
         #expect(BrainServiceMapPaths.make(notesFolder: notes, searchFolders: [lookalike], registryPaths: []).isEmpty)
     }
@@ -60,12 +60,12 @@ struct BrainServiceMapPathsTests {
         let root = try makeRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let real = root.appendingPathComponent("real/notes")
-        try write(real.appendingPathComponent("Wiki/index.md"))
+        try write(real.appendingPathComponent("wiki/index.md"))
         let link = root.appendingPathComponent("link")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: real)
         let paths = BrainServiceMapPaths.make(
             notesFolder: link, searchFolders: [root.appendingPathComponent("real")], registryPaths: [])
-        #expect(paths == [resolved(real) + "/Wiki/index.md"])
+        #expect(paths == [resolved(real) + "/wiki/index.md"])
     }
 
     @Test("a search folder that is a symlink to the notes folder counts too")
@@ -73,11 +73,11 @@ struct BrainServiceMapPathsTests {
         let root = try makeRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let real = root.appendingPathComponent("real")
-        try write(real.appendingPathComponent("Wiki/index.md"))
+        try write(real.appendingPathComponent("wiki/index.md"))
         let link = root.appendingPathComponent("linked-search")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: real)
         let paths = BrainServiceMapPaths.make(notesFolder: real, searchFolders: [link], registryPaths: [])
-        #expect(paths == [resolved(real) + "/Wiki/index.md"])
+        #expect(paths == [resolved(real) + "/wiki/index.md"])
     }
 
     @Test("repeats are dropped and the order is kept")
@@ -85,8 +85,8 @@ struct BrainServiceMapPathsTests {
         let root = try makeRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let notes = root.appendingPathComponent("notes")
-        try write(notes.appendingPathComponent("Wiki/index.md"))
-        let indexPath = resolved(notes) + "/Wiki/index.md"
+        try write(notes.appendingPathComponent("wiki/index.md"))
+        let indexPath = resolved(notes) + "/wiki/index.md"
         let paths = BrainServiceMapPaths.make(
             notesFolder: notes, searchFolders: [notes], registryPaths: ["/b/registry.md", indexPath, "/a/registry.md", "/b/registry.md"])
         #expect(paths == [indexPath, "/b/registry.md", "/a/registry.md"])

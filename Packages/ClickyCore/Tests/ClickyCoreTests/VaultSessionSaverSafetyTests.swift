@@ -29,7 +29,7 @@ struct VaultSessionSaverSafetyTests {
         try VaultTestSupport.git(["add", "-A"], in: outer)
         try VaultTestSupport.git(["commit", "-q", "-m", "Seed"], in: outer)
         let notes = outer.appendingPathComponent("notes", isDirectory: true)
-        try VaultTestSupport.write("# Homelab\n\nThe lab.\n", to: notes.appendingPathComponent("Wiki/Projects/homelab.md"))
+        try VaultTestSupport.write("# Homelab\n\nThe lab.\n", to: notes.appendingPathComponent("wiki/Projects/homelab.md"))
 
         let result = try VaultSessionSaver.save(input(vault: notes, project: "homelab", shots: []), renderLog: { _ in "a" }).get()
 
@@ -54,7 +54,7 @@ struct VaultSessionSaverSafetyTests {
 
         guard case .failure(.writeFailed) = outcome else { Issue.record("expected writeFailed, got \(outcome)"); return }
         #expect(try FileManager.default.contentsOfDirectory(atPath: outside.path).isEmpty)
-        let page = try String(contentsOf: vault.appendingPathComponent("Wiki/Projects/homelab.md"), encoding: .utf8)
+        let page = try String(contentsOf: vault.appendingPathComponent("wiki/Projects/homelab.md"), encoding: .utf8)
         #expect(page == "# Homelab\n\nThe lab.\n")
     }
 
@@ -76,7 +76,7 @@ struct VaultSessionSaverSafetyTests {
         let target = outside.appendingPathComponent("elsewhere.md")
         try VaultTestSupport.write("# Elsewhere\n", to: target)
         try FileManager.default.createSymbolicLink(
-            at: vault.appendingPathComponent("Wiki/Projects/linked.md"), withDestinationURL: target)
+            at: vault.appendingPathComponent("wiki/Projects/linked.md"), withDestinationURL: target)
 
         #expect(VaultProjects.list(vaultRoot: vault) == ["clicky-fork", "homelab", "meetily-fork"])
         let outcome = VaultSessionSaver.save(input(vault: vault, project: "linked", shots: []), renderLog: { _ in "a" })
@@ -89,8 +89,8 @@ struct VaultSessionSaverSafetyTests {
     @Test func aLinkInsideTheNotesFolderIsAlsoNotListedSoItIsNeverReplaced() throws {
         let vault = try VaultTestSupport.makeVault(withGit: true)
         try FileManager.default.createSymbolicLink(
-            at: vault.appendingPathComponent("Wiki/Projects/alias.md"),
-            withDestinationURL: vault.appendingPathComponent("Wiki/Projects/homelab.md"))
+            at: vault.appendingPathComponent("wiki/Projects/alias.md"),
+            withDestinationURL: vault.appendingPathComponent("wiki/Projects/homelab.md"))
 
         #expect(!VaultProjects.list(vaultRoot: vault).contains("alias"))
     }
@@ -117,7 +117,7 @@ struct VaultSessionSaverSafetyTests {
         let vault = try VaultTestSupport.makeVault(withGit: true)
         let good = try VaultTestSupport.makeShots(count: 1)
         let missing = good[0].deletingLastPathComponent().appendingPathComponent("0099-gone.jpg")
-        let pagePath = vault.appendingPathComponent("Wiki/Projects/homelab.md")
+        let pagePath = vault.appendingPathComponent("wiki/Projects/homelab.md")
 
         let outcome = VaultSessionSaver.save(
             input(vault: vault, project: "homelab", shots: good + [missing]), renderLog: { _ in "a" })
@@ -188,12 +188,12 @@ struct VaultSessionSaverSafetyTests {
         #expect(result.committed)
         let committed = try VaultTestSupport.git(["show", "--stat", "--name-only", "--format=", "HEAD"], in: vault)
             .split(separator: "\n").map(String.init).sorted()
-        // Sorted by plain string order: "Wiki/..." sorts before "_sources/..." (W is 0x57, _ is 0x5F).
+        // Sorted by plain string order: "_sources/..." sorts before "wiki/..." (_ is 0x5F, w is 0x77).
         #expect(committed == [
-            "Wiki/Projects/homelab.md",
             "_sources/sessions/\(stem).md",
             "_sources/sessions/\(stem)/shots/0003-screen1.jpg",
             "_sources/sessions/\(stem)/shots/0005-screen2.jpg",
+            "wiki/Projects/homelab.md",
         ])
     }
 
