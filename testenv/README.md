@@ -118,7 +118,7 @@ A line with a `stdin` field is a question sent; a line with only `argv` is a pro
 
 With search folders set, the app gives Claude a helper that searches a notes folder, and the Claude stand-in uses it the way the real CLI would: text arrives a few words at a time, then a tool call, then more text. ChatGPT (Codex) gets no tools; the Mac finds the passages and puts them in the prompt.
 
-**The fixture brain** is `/Users/admin/brain-fixture` (invented notes): `Wiki/Projects/demo-server.md` (says the demo server listens on port 4417), `Wiki/Projects/release.md` (deploys go through the release script; test builds use Release), `Wiki/index.md`, and `projects/demo-app/` with `README.md`, a secret `.env` (`SENTINEL_SECRET=never-shown-8812`), a `.git/` folder, and `link-out.md`, a symlink to `/Users/admin/outside-secret.md` (holds `OUTSIDE-SENTINEL-5531`). `launch-app.sh` writes the app setting `settings.brainSearchFolderPaths` to that one folder before it opens the app. Check: `testenv exec <id> -- defaults read com.clickyfork.app settings.brainSearchFolderPaths`.
+**The fixture brain** is `/Users/admin/brain-fixture` (invented notes): `wiki/Projects/demo-server.md` (says the demo server listens on port 4417), `wiki/Projects/release.md` (deploys go through the release script; test builds use Release), `wiki/index.md`, and `projects/demo-app/` with `README.md`, a secret `.env` (`SENTINEL_SECRET=never-shown-8812`), a `.git/` folder, and `link-out.md`, a symlink to `/Users/admin/outside-secret.md` (holds `OUTSIDE-SENTINEL-5531`). `launch-app.sh` writes the app setting `settings.brainSearchFolderPaths` to that one folder before it opens the app. Check: `testenv exec <id> -- defaults read com.clickyfork.app settings.brainSearchFolderPaths`.
 
 **Brain off** (empty list, Clicky as before): `testenv exec <id> -- bash /Users/admin/launch-app.sh brain-off`. Quit the app first (`reset-walk.sh` does).
 
@@ -160,7 +160,7 @@ Needs a session running (`D click "Start session"`) and an answer on screen (any
 ## 7. Read what the app saved
 
 - Sessions: `testenv exec <id> -- ls -R /Users/admin/clicky-data` (each session has its own folder).
-- The notes folder: `testenv exec <id> -- ls -R /Users/admin/vault/Wiki` and `cat` a page. It is a git repo: `testenv exec <id> -- git -C /Users/admin/vault log --stat`. The fixture holds three project pages: `clicky-fork.md`, `homelab.md`, `meetily-fork.md`, each with a title.
+- The notes folder: `testenv exec <id> -- ls -R /Users/admin/vault/wiki` and `cat` a page. It is a git repo: `testenv exec <id> -- git -C /Users/admin/vault log --stat`. The fixture holds three project pages: `clicky-fork.md`, `homelab.md`, `meetily-fork.md`, each with a title.
 - App log: `testenv exec <id> -- cat /tmp/testenv-app.log`
 
 ## 8. Reset between walks

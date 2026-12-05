@@ -1,10 +1,10 @@
 import Foundation
 
-/// Project pages in the notes folder (`Wiki/Projects/*.md`) and the suggestion of which one a
+/// Project pages in the notes folder (`wiki/Projects/*.md`) and the suggestion of which one a
 /// finished session belongs to. The rule is meetily-fork's word-overlap scoring.
 public enum VaultProjects {
     static func projectsFolder(vaultRoot: URL) -> URL {
-        vaultRoot.appendingPathComponent("Wiki", isDirectory: true).appendingPathComponent("Projects", isDirectory: true)
+        vaultRoot.appendingPathComponent("wiki", isDirectory: true).appendingPathComponent("Projects", isDirectory: true)
     }
 
     static func pageURL(vaultRoot: URL, project: String) -> URL {

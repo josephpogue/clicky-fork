@@ -2,13 +2,13 @@ import Foundation
 
 /// The maps the instructions name: the knowledge base index under the notes folder and every indexed `registry.md`.
 public enum BrainServiceMapPaths {
-    /// `<notes folder>/Wiki/index.md` first, when that file exists and sits inside a search folder (compared by path
+    /// `<notes folder>/wiki/index.md` first, when that file exists and sits inside a search folder (compared by path
     /// component after resolving symlinks on both sides: the notes folder can be a symlink), then the registry paths,
     /// without repeats. Paths are returned resolved, the same form the index stores.
     public static func make(notesFolder: URL?, searchFolders: [URL], registryPaths: [String]) -> [String] {
         var paths: [String] = []
         if let notesFolder {
-            let indexFile = notesFolder.appendingPathComponent("Wiki", isDirectory: true).appendingPathComponent("index.md")
+            let indexFile = notesFolder.appendingPathComponent("wiki", isDirectory: true).appendingPathComponent("index.md")
             var isDirectory: ObjCBool = false
             if FileManager.default.fileExists(atPath: indexFile.path, isDirectory: &isDirectory), !isDirectory.boolValue {
                 let resolvedIndex = resolved(indexFile)
