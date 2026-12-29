@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "gate_files": [
+    "Makefile",
+    ".claude/gate.json"
+  ],
+  "recipe": {
+    "tiers": {
+      "fast": "heavy-slot run tests -- make test"
+    },
+    "required": [
+      "fast"
+    ]
+  }
+}

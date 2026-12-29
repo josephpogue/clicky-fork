@@ -131,3 +131,7 @@ Do NOT update this file for minor edits, bug fixes, or changes that don't affect
 
 - `leanring-buddy/` (folder): The app target's files are described in the root `AGENTS.md` (Overview, Architecture and Key Files). Keep them there, in one place.
 <!-- contents:end -->
+
+## Test gate
+
+The PR gate is `test-gate run`: the recipe in `.claude/gate.json` runs `make test` on this Mac through the heavy job queue. There is no Linux image (Swift for macOS).
