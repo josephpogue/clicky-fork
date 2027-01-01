@@ -4,6 +4,9 @@
     "Makefile",
     ".claude/gate.json"
   ],
+  "after_merge": {
+    "command": "make test"
+  },
   "recipe": {
     "tiers": {
       "fast": "heavy-slot run tests -- make test"

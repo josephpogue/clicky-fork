@@ -134,4 +134,4 @@ Do NOT update this file for minor edits, bug fixes, or changes that don't affect
 
 ## Test gate
 
-The PR gate is `test-gate run`: the recipe in `.claude/gate.json` runs `make test` on this Mac through the heavy job queue. There is no Linux image (Swift for macOS).
+The PR gate is `test-gate run`: the recipe in `.claude/gate.json` runs `make test` on this Mac through the heavy job queue (the `fast` tier). There is no Linux image (Swift for macOS), and the gate takes no `full` tier without one. After a merge, the Mac's `after-merge-tests` job runs `make test` on main (the top-level `after_merge` in `.claude/gate.json`).
