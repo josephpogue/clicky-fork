@@ -6,17 +6,14 @@
     ".claude/gate.json"
   ],
   "after_merge": {
-    "command": "test-gate after-merge --commit \"$(git rev-parse HEAD)\""
+    "command": "make test"
   },
   "recipe": {
     "tiers": {
-      "full": "make test"
+      "fast": "heavy-slot run tests -- make test"
     },
     "required": [
-      "full"
-    ],
-    "after_merge": [
-      "full"
+      "fast"
     ]
   }
 }
