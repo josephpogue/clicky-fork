@@ -19,3 +19,7 @@ Signing team, in order:
 `--install` asks a running copy to quit (`osascript`, bundle id `com.clickyfork.app`), waits for it to exit, then replaces the installed copy.
 
 A failed build exits non-zero and shows the first `error:` lines.
+
+## `test-times.py`
+
+`make test` runs it after the two `swift test` runs. It reads their event streams and prints one `test-gate-time: <file> <seconds>` line per test file, which the test gate records. The seconds are the time during which at least one of the file's tests was running, because tests run in parallel. The streams come from `swift test --event-stream-output-path`, a flag `swift test --help` does not list (seen working on Swift 6.2.4).

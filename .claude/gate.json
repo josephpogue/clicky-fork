@@ -2,6 +2,7 @@
   "version": 1,
   "gate_files": [
     "Makefile",
+    "scripts/test-times.py",
     ".claude/gate.json"
   ],
   "after_merge": {
